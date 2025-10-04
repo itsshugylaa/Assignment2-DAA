@@ -1,0 +1,98 @@
+Assignment 2 — Kadane’s Algorithm (Maximum Subarray Sum)
+
+Overview
+
+This project implements Kadane’s Algorithm to find the maximum subarray sum with start and end indices.
+Goal: collect performance metrics (comparisons, array accesses, execution time) and test correctness on different input arrays.
+
+This project is part of Assignment 2 – Algorithmic Analysis and Peer Code Review.
+The individual analysis of the partner’s code is located in docs/analysis-report.pdf.
+
+⸻
+
+Project Structure
+
+assignment2-Kadane/
+├── src/main/java/
+│   ├── algorithms/
+│   │   └── Kadane.java
+│   ├── metrics/
+│   │   └── PerformanceTracker.java
+│   └── cli/
+│       └── BenchmarkRunner.java
+├── src/test/java/
+│   └── algorithms/
+│       └── KadaneTest.java
+├── docs/
+│   ├── analysis-report.pdf
+│   └── performance-plots/
+├── pom.xml
+└── README.md
+
+
+⸻
+
+How to Run
+	1.	Open the project in IntelliJ IDEA.
+	2.	Build the project using Maven:
+
+mvn clean install
+
+	3.	Run the BenchmarkRunner:
+
+Right-click BenchmarkRunner.java → Run
+or via Maven CLI:
+
+mvn compile exec:java -Dexec.mainClass="cli.BenchmarkRunner"
+
+To pass an array size as an argument:
+
+mvn compile exec:java -Dexec.mainClass="cli.BenchmarkRunner" -Dexec.args="1000"
+
+Example Output:
+
+Enter array size: 9
+Generated array: [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+
+--- Kadane Algorithm Result ---
+Max Subarray Sum: 6
+Start Index: 3
+End Index: 6
+Comparisons: 16
+Array Accesses: 19
+Execution Time: 0.034 ms
+
+
+⸻
+
+	4.	Run unit tests:
+
+Right-click KadaneTest.java → Run
+or via Maven CLI:
+
+mvn test
+
+Ensure all tests pass
+
+⸻
+
+Metrics and Results
+	•	InputSize — size of the array
+	•	MaxSum — maximum subarray sum
+	•	StartIndex / EndIndex — indices of the subarray
+	•	Comparisons — number of comparisons
+	•	ArrayAccesses — number of array accesses
+	•	ExecutionTime — execution time (ms)
+
+All metrics are printed to the console when running BenchmarkRunner.
+
+⸻
+
+Report
+
+Individual analysis of the partner’s code is in docs/analysis-report.pdf.
+The report includes:
+	•	description of the partner’s algorithm
+	•	asymptotic complexity analysis (Θ, O, Ω)
+	•	identified bottlenecks and optimization suggestions
+	•	test and metric results
